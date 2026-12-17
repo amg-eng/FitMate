@@ -10,70 +10,37 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
-**FitMate** is a desktop application that acts as your personal fitness companion, providing **instant feedback**, **repetition counting**, and **form correction** using advanced **3D pose estimation** powered by **MediaPipe**.  
-No wearables, no expensive hardware — just a camera, your body, and FitMate.
+**FitMate** is a desktop application that provides instant feedback, repetition counting and form correction during strength exercises. It uses 3D pose estimation from **MediaPipe** on a standard webcam stream, so no wearables or special hardware are needed.
 
-Whether you're performing squats, push-ups, or shoulder presses, FitMate helps you stay safe and effective with every rep.
+For each supported exercise, the application computes the relevant joint angles from detected body landmarks, tracks the movement phase (for example up and down), counts repetitions, and warns when posture is unsafe or incorrect. Feedback can also be spoken through text-to-speech.
 
----
-
-## 🖼️ App Interface Mockup
+## App Interface Mockup
 
 <p align="center">
   <img src="media/mockup.png" alt="FitMate Desktop App Mockup" width="800">
 </p>
 
----
+## Key Features
 
-## 🏋️ Supported Exercises
+- Real-time pose analysis from a webcam.
+- Automatic repetition counting.
+- Form feedback: positive confirmation for correct form and warnings for unsafe or incorrect posture.
+- Automated side detection (left/right) for each exercise.
+- Audio feedback through speech synthesis.
+- Support for both frontal and side camera views, depending on the exercise.
 
-✔️ **Bicep Curl**  
-✔️ **Lunge**  
-✔️ **Squat**  
-✔️ **Push-Ups**  
-✔️ **Shoulder Press**  
-✔️ **Deadlift**
+### Supported Exercises
 
-Each exercise is analyzed using key joint angles, with automated side detection (left/right) and real-time corrective feedback.
+- Bicep Curl
+- Lunge
+- Squat
+- Push-Ups
+- Shoulder Press
+- Deadlift
 
----
-
-## 🛠️ Built With
-
-- 🐍 **Python 3**
-- 📸 **OpenCV** – for video processing
-- 🤖 **MediaPipe Pose (3D Landmark Model)** – for pose estimation
-- 🖥️ **PyQt5** – for user interface
-- 🧮 **NumPy** – for mathematical computations
-- 🔊 **pyttsx3** – for text-to-speech audio feedback
-
----
-
-## 🚀 Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Ziyad-HF/FitMate.git
-   cd FitMate
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the application:**
-   ```bash
-   python main.py
-   ```
-
-✅ You’re now ready to train with FitMate!
-
----
-
-## 🎥 Demo Previews
+### Demo Previews
 
 | Exercise        | Demo                                    |
 |----------------|----------------------------------------|
@@ -84,42 +51,84 @@ Each exercise is analyzed using key joint angles, with automated side detection 
 | Shoulder Press  | ![](media/shoulder_press.gif)          |
 | Deadlift        | ![](media/deadlift.gif)                |
 
----
+### How FitMate Works
 
-## ⚙️ How FitMate Works
-
-1. Captures video input from your webcam.
-2. Detects **33 body landmarks** in real-time using MediaPipe’s 3D pose model.
+1. Captures video input from the webcam.
+2. Detects 33 body landmarks in real time using MediaPipe's 3D pose model.
 3. Calculates joint angles relevant to the selected exercise.
-4. Tracks movement through exercise phases (e.g., up, down).
-5. Provides:
-   - ✅ **Positive feedback** for correct form
-   - ⚠️ **Warnings** for unsafe or incorrect posture
-   - 🔢 **Automatic rep counting**
-6. Offers **audio feedback** via speech synthesis.
+4. Tracks movement through exercise phases (for example up and down).
+5. Provides positive feedback, posture warnings and automatic rep counting.
+6. Offers audio feedback via speech synthesis.
 
----
+## Tech Stack
 
-## 💡 Pro Tips
+- Python 3
+- OpenCV: video capture and processing
+- MediaPipe Pose (3D landmark model): pose estimation
+- PyQt5: graphical user interface
+- NumPy: numerical computation
+- pyttsx3: text-to-speech audio feedback
 
-- Ensure **full body visibility** in the camera frame.
-- Use a **well-lit space** to improve detection accuracy.
-- Maintain an appropriate **distance from the camera** (about 1.5–2 meters).
-- Supports both **frontal** and **side views** depending on exercise type.
+## Repository Structure
 
----
+```
+FitMate/
+├── main.py              # Application entry point
+├── one-shot.py          # Single-file version of the application
+├── gui/
+│   ├── mainwindow_ui.py       # Main window and exercise selection
+│   └── exercises_widget_ui.py # Video thread, angle computation and per-exercise analysis
+├── utils/
+│   └── helpers.py       # Stylesheet loading and text-to-speech helper
+├── media/               # Banner, mockup, demo GIFs and Qt stylesheet (style.qss)
+├── requirements.txt     # Python dependencies
+└── README.md
+```
 
-## 📝 Future Directions
+## Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Ziyad-HF/FitMate.git
+   cd FitMate
+   ```
+
+2. Install dependencies (a virtual environment is recommended):
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Usage
+
+Run the application from the repository root:
+
+```bash
+python main.py
+```
+
+Choose an exercise in the main window and stand in front of the webcam. Tips for best results:
+
+- Ensure full body visibility in the camera frame.
+- Use a well-lit space to improve detection accuracy.
+- Keep an appropriate distance from the camera (about 1.5-2 meters).
+- Choose a frontal or side view depending on the exercise.
+
+The repository also contains `one-shot.py`, a single-file version of the same application.
+
+## Data
+
+FitMate does not use a dataset or any training data. Pose landmarks are estimated at runtime from the live webcam stream by the pre-trained MediaPipe Pose model, and no video is stored by the repository.
+
+## Future Directions
 
 - Mobile app development for portability
 - Integration with cloud services for progress tracking
 - Enhanced body alignment calibration
-- Custom AI models (e.g., Vision Transformers, YOLO) for improved pose accuracy
+- Custom AI models (for example Vision Transformers, YOLO) for improved pose accuracy
 - Health metrics analysis and long-term monitoring
 
----
+## Team / Credits
 
-## 👥 Contributing
 <p align="center">
   Made with ❤️ by Team FitMate
 </p>
@@ -158,5 +167,6 @@ Each exercise is analyzed using key joint angles, with automated side detection 
     </tr>
  </table>
 
----
+## Contact
 
+Ziyad ElFayoumy: [LinkedIn](https://www.linkedin.com/in/ziyad-el-fayoumy) | [GitHub](https://github.com/Ziyad-HF)
